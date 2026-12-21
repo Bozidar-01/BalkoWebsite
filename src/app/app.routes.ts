@@ -4,7 +4,7 @@ import { LANGS, Lang, PAGES, PageKey } from './i18n/lang';
 /** Page components, loaded per page. */
 const LOADERS: Record<PageKey, () => Promise<any>> = {
   home: () => import('./pages/home/home.component').then((m) => m.HomeComponent),
-  stores: () => import('./pages/placeholder.component').then((m) => m.PlaceholderComponent),
+  stores: () => import('./pages/stores/stores.component').then((m) => m.StoresComponent),
   flyers: () => import('./pages/placeholder.component').then((m) => m.PlaceholderComponent),
   story: () => import('./pages/placeholder.component').then((m) => m.PlaceholderComponent),
   jobs: () => import('./pages/placeholder.component').then((m) => m.PlaceholderComponent),
