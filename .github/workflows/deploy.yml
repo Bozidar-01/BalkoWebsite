@@ -1,0 +1,67 @@
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches: [master]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time; never cut an upload off halfway.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # A manual run from another branch must not reach the live site.
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://balkomarketi.com
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - name: Check build output
+        run: |
+          for f in index.html .htaccess api/apply.php sq/index.html en/index.html; do
+            test -f "dist/balko-website/browser/$f" || { echo "::error::Missing $f in build output"; exit 1; }
+          done
+
+      - name: Set up SSH
+        env:
+          SSH_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          test -n "$SSH_KEY" && test -n "$KNOWN_HOSTS" || { echo "::error::SSH secrets are not set, see DEPLOY.md"; exit 1; }
+          install -m 700 -d ~/.ssh
+          (umask 077; printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key)
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      # No --delete: anything else already in public_html stays untouched.
+      - name: Upload to public_html
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          test -n "$SSH_HOST" && test -n "$SSH_PORT" && test -n "$SSH_USER" && test -n "$DEPLOY_PATH" \
+            || { echo "::error::Deploy secrets are not set, see DEPLOY.md"; exit 1; }
+          SSH="ssh -i $HOME/.ssh/deploy_key -p $SSH_PORT -o IdentitiesOnly=yes -o BatchMode=yes"
+          $SSH "$SSH_USER@$SSH_HOST" "test -d '$DEPLOY_PATH'" \
+            || { echo "::error::Could not connect, or DEPLOY_PATH does not exist on the server"; exit 1; }
+          rsync -az --delay-updates -e "$SSH" dist/balko-website/browser/ "$SSH_USER@$SSH_HOST:$DEPLOY_PATH/"
