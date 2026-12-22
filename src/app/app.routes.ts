@@ -1,58 +1,29 @@
 import { Routes } from '@angular/router';
-import { HomeComponent } from './home/home.component';
-import { AboutComponent } from './about/about.component';
-import { ContactComponent } from './contact/contact.component';
-import { MarketsComponent } from './markets/markets.component';
-import { WorkComponent } from './work/work.component';
-import { PromotionsComponent } from './promotions/promotions.component';
+import { LANGS, Lang, PAGES, PageKey } from './i18n/lang';
 
+/** Page components, loaded per page. */
+const LOADERS: Record<PageKey, () => Promise<any>> = {
+  home: () => import('./pages/home/home.component').then((m) => m.HomeComponent),
+  stores: () => import('./pages/stores/stores.component').then((m) => m.StoresComponent),
+  flyers: () => import('./pages/flyers/flyers.component').then((m) => m.FlyersComponent),
+  story: () => import('./pages/story/story.component').then((m) => m.StoryComponent),
+  jobs: () => import('./pages/jobs/jobs.component').then((m) => m.JobsComponent),
+  contact: () => import('./pages/contact/contact.component').then((m) => m.ContactComponent),
+  privacy: () => import('./pages/privacy/privacy.component').then((m) => m.PrivacyComponent)
+};
+
+function pagesFor(lang: Lang): Routes {
+  return (Object.keys(PAGES) as PageKey[]).map((page) => ({
+    path: PAGES[page],
+    pathMatch: 'full' as const,
+    loadComponent: LOADERS[page],
+    data: { lang, page }
+  }));
+}
+
+/** МК at the current URLs; Albanian and English under /sq and /en. */
 export const routes: Routes = [
-  {
-    path: '',
-    component: HomeComponent,
-    data: {
-      title: 'Балко Маркети - Почетна',
-      description: 'Добредојдовте во Балко Маркети – водечки синџир маркети низ Македонија со свежа храна и локални производи.'
-    }
-  },
-  {
-    path: 'zanas',
-    component: AboutComponent,
-    data: {
-      title: 'За Нас - Балко Маркети',
-      description: 'Дознајте повеќе за историјата, мисијата и вредностите на Балко Маркети – вашиот доверлив партнер за секојдневна набавка.'
-    }
-  },
-  {
-    path: 'kontakt',
-    component: ContactComponent,
-    data: {
-      title: 'Контакт - Балко Маркети',
-      description: 'Контактирајте не за прашања, предлози или соработка. Балко Маркети секогаш достапни за своите потрошувачи.'
-    }
-  },
-  {
-    path: 'marketi',
-    component: MarketsComponent,
-    data: {
-      title: 'Нашите Маркети - Балко Маркети',
-      description: 'Прегледајте ги сите локации на Балко Маркети низ Македонија и најдете го најблискиот маркет до вас.'
-    }
-  },
-  {
-    path: 'vrabotuvanje',
-    component: WorkComponent,
-    data: {
-      title: 'Вработување - Балко Маркети',
-      description: 'Придружете се на нашиот тим! Разгледајте ги отворените работни позиции во Балко Маркети и аплицирајте денес.'
-    }
-  }, 
-   {
-    path: 'promocii',
-    component: PromotionsComponent,
-    data: {
-      title: 'Промоции - Балко Маркети',
-      description: 'Разгледајте ги нашите промоции.'
-    }
-  }
+  ...LANGS.filter((l) => l !== 'mk').map((l) => ({ path: l, children: pagesFor(l) })),
+  ...pagesFor('mk'),
+  { path: '**', redirectTo: '' }
 ];

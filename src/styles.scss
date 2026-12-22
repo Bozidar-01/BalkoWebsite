@@ -1,249 +1,58 @@
-/* You can add global styles to this file, and also import other style files */
-@use 'swiper/css' as swiper;
-@use 'swiper/css/navigation' as swiperNav;
-@use 'swiper/css/pagination' as swiperPagination;
-
-/* Import Montserrat from Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap');
-
-
-
-
-
-body{
-    padding: 0;
-    margin: 0;
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 700;
-    background: #181a1b !important;
-    overflow-x: hidden;
-    
+/* BALKO Marketi design tokens and base styles (approved designs, Dec 2026). */
+:root {
+  --red: #e2252f;          /* brand + every action */
+  --red-dark: #c4161d;     /* hover, errors */
+  --ink: #1d1d1b;
+  --ink-2: #33332f;
+  --muted: #5f5f5a;
+  --line: #e6e6e3;
+  --line-soft: #efeeea;
+  --band: #f5f4f1;         /* soft background bands */
+  --strip: #f4f4f2;
+  --white: #fff;
+  /* flyer tiles only */
+  --raspberry: #e5195e;
+  --lavender: #e6e4ee;
+  --pink: #f0bccb;
+  --radius: 8px;
+  --radius-s: 6px;
+  --wrap: 1280px;
+  --pad: 40px;
+  --font: 'Montserrat', Arial, sans-serif;
 }
+@media (max-width: 900px) { :root { --pad: 16px; } }
 
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
+body { margin: 0; font-family: var(--font); font-weight: 500; color: var(--ink); background: var(--white); line-height: 1.5; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--red); }
+button, input, select, textarea { font: inherit; color: inherit; }
+h1, h2, h3 { margin: 0; font-weight: 900; text-transform: uppercase; line-height: 1.15; }
+p { margin: 0; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
 
-@keyframes jump {
-    0% {
-        transform: translateY(0); /* Starting position */
-    }
-    40% {
-        transform: translateY(-15px); /* Reduced peak of the jump */
-    }
-    50% {
-        transform: translateY(0); /* Back to ground */
-    }
-    55% {
-        transform: translateY(3px); /* Smaller overshoot downward */
-    }
-    65% {
-        transform: translateY(-5px); /* Smaller rebound bounce */
-    }
-    75% {
-        transform: translateY(0); /* Settle back to ground */
-    }
-    100% {
-        transform: translateY(0); /* Ready for next cycle */
-    }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
+.band { background: var(--band); }
+.h1 { font-size: 44px; }
+.h2 { font-size: 26px; }
+@media (max-width: 900px) { .h1 { font-size: 26px; } .h2 { font-size: 18px; } }
+.lead { font-size: 17px; color: #4a4a46; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 20px; border-radius: var(--radius-s); border: 2px solid var(--red);
+  background: var(--red); color: var(--white); font-weight: 800; font-size: 14px; text-transform: uppercase;
+  cursor: pointer; text-align: center;
 }
+.btn:hover { background: var(--red-dark); border-color: var(--red-dark); color: var(--white); }
+.btn--ghost { background: var(--white); color: var(--ink); border-color: var(--ink); }
+.btn--ghost:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.btn--white { background: var(--white); color: var(--ink); border-color: var(--white); }
 
-/* Swiper Styles */
-.swiper {
-    width: 100%;
-    height: 650px;
-    position: relative;
-    padding-top: 110px !important;
-  
-    @media (max-width: 768px) {
-      height: 500px;
-    }
-  
-    @media (max-width: 480px) {
-      height: 500px;
-    }
-  }
-  
-  .swiper-slide {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  
-    &::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(
-        to top,
-        rgba(0, 0, 0, 0.4),
-        rgba(0, 0, 0, 0.4)
-      );
-      z-index: 1;
-      pointer-events: none;
-    }
-  }
-  
-  .swiper-slide img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  
-  .swiper-button-next,
-  .swiper-button-prev {
-    z-index: 10;
-    color: white;
-    width: 40px;
-    height: 40px;
-    top: 60%;
-    transform: translateY(-40%);
-    background: rgba(0, 0, 0, 0.5);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 1 !important;
-    visibility: visible !important;
-  
-    &:hover {
-      background: rgba(225, 17, 17, 0.8);
-    }
-  
-    @media (max-width: 768px) {
-      width: 30px;
-      height: 30px;
-    }
-  
-    @media (max-width: 480px) {
-      display: none;
-    }
-  }
-  
-  .swiper-button-next::after {
-    content: '\203A';
-    font-size: 30px;
-    color: white;
-    margin-bottom: 10px;
-    margin-left: 2px;
-  
-    @media (max-width: 768px) {
-      font-size: 24px;
-    }
-  }
-  
-  .swiper-button-prev::after {
-    content: '\2039';
-    font-size: 30px;
-    color: white;
-    margin-bottom: 10px;
-    margin-right: 6px;
-  
-    @media (max-width: 768px) {
-      font-size: 24px;
-    }
-  }
-  
-  .swiper-pagination {
-    color: white !important;
-  
-    @media (max-width: 768px) {
-      bottom: 15px;
-      display: none;
-    }
-  }
-  
-  .swiper-pagination-bullet {
-    background: white !important;
-    color: white !important;
-  }
-  
-  .swiper-pagination-bullet-active {
-    background: white !important;
-    color: white !important;
-  }
-  
-  .slide-text {
-    width: 630px;
-    position: absolute;
-    top: 50%;
-    left: 30%;
-    transform: translate(-50%, -70%);
-    color: white;
-    text-align: start;
-    z-index: 999999;
-    opacity: 0;
-    transition: opacity 0.3s, transform 0.3s;
-  
-    &.animate-in {
-      animation: slideInUp 0.8s ease forwards;
-    }
-  
-    h2 {
-      text-transform: uppercase;
-      font-size: 58px;
-      font-weight: bold;
-      margin: 0;
-      line-height: 1.2;
-    }
-  
-    p {
-      font-size: 30px;
-      margin: 5px 0 0;
-    }
-  
-    @media (max-width: 768px) {
-      width: 80%;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      text-align: start;
-    }
-  
-    @media (max-width: 480px) {
-      width: 90%;
-      h2 {
-        font-size: 34px;
-        line-height: 1.5;
-      }
-      p {
-        font-size: 16px;
-      }
-    }
-  }
-  
-  @keyframes slideInUp {
-    0% {
-      opacity: 0;
-      transform: translate(-50%, 30%);
-    }
-    100% {
-      opacity: 1;
-      transform: translate(-50%, -50%);
-    }
-  }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: 8px; top: -60px; z-index: 100; background: var(--ink); color: #fff; padding: 10px 14px; border-radius: 6px; }
+.skip:focus { top: 8px; color: #fff; }
 
-.typing {
-  overflow: hidden;
-  white-space: nowrap;
-  padding-right: 10px;
-  font-size: 4rem;
-  color: #fff;
-  width: 0;
-  animation: typing 1s steps(20, end) forwards;
-}
-@keyframes typing {
-  from {
-    width: 0;
-  }
-  to {
-    width: 100%;
-  }
-}
-
-
-* {
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  -webkit-user-select: none;
-}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

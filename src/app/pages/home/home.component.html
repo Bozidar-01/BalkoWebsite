@@ -1,0 +1,99 @@
+<app-hero-slider [slides]="slides()" [label]="h().slides[0].title" [prevLabel]="h().prev" [nextLabel]="h().next"
+  [dotsLabel]="h().slidesLabel" [slideLabel]="h().slideN" [pauseLabel]="h().pause" [playLabel]="h().play" />
+
+<!-- Offers -->
+<section class="wrap sec offers" aria-labelledby="offers-h">
+  <div class="sec__head">
+    <h2 id="offers-h" class="sec__title">{{ h().offers }}</h2>
+    <a class="sec__more" [routerLink]="i18n.path('flyers')"><span class="d">{{ h().allFlyers }}</span><span class="m">{{ h().allShort }}</span></a>
+  </div>
+  <div class="tiles">
+    @for (t of tiles(); track t.key) {
+      <a [class]="'tile ' + t.cls" [routerLink]="i18n.path('flyers')" [queryParams]="{ f: t.key }">
+        <span class="tile__name">{{ t.a }}<br><em>{{ t.b }}</em></span>
+        <span class="tile__foot"><span class="tile__note">{{ t.note }}</span><span class="tile__go">{{ h().browse }}</span></span>
+      </a>
+    }
+  </div>
+  <nav class="quick" aria-label="Quick links">
+    <a [routerLink]="i18n.path('stores')"><app-icon name="pin" [size]="28" />{{ h().quick.stores }}</a>
+    <a [href]="products" target="_blank" rel="noopener"><app-icon name="list" [size]="28" />{{ h().quick.products }}</a>
+    <a [routerLink]="i18n.path('jobs')"><app-icon name="bag" [size]="28" />{{ h().quick.jobs }}</a>
+    <a [routerLink]="i18n.path('contact')"><app-icon name="phone" [size]="28" />{{ h().quick.contact }}</a>
+  </nav>
+</section>
+
+<!-- Follow -->
+<div class="wrap follow-wrap"><app-follow-strip /></div>
+
+<!-- Store finder -->
+<section class="band finder-band" id="prodavnici" aria-labelledby="stores-h">
+  <div class="wrap sec">
+    <div class="sec__head">
+      <h2 id="stores-h" class="sec__title">{{ h().storesTitle }}</h2>
+      <a class="sec__more" [routerLink]="i18n.path('stores')"><span class="d">{{ h().mapAll }}</span><span class="m">{{ h().mapShort }}</span></a>
+    </div>
+    <div class="finder">
+      <div>
+        <label for="storeq" class="lbl">{{ h().searchLabel }}</label>
+        <input id="storeq" type="search" class="input" [value]="query()" (input)="query.set($any($event.target).value)" [placeholder]="h().searchPh" autocomplete="off">
+        <div class="chips" role="group" [attr.aria-label]="h().townsLabel">
+          @for (t of towns(); track t.key) {
+            <button type="button" class="chip" [class.is-on]="town() === t.key" [attr.aria-pressed]="town() === t.key" (click)="town.set(t.key)">{{ t.name }} ({{ t.count }})</button>
+          }
+        </div>
+        <p class="note">{{ h().hoursNote }}</p>
+      </div>
+      <div>
+        <div class="count" aria-live="polite">{{ countLabel() }}</div>
+        <ul class="list" [class.is-short]="short()">
+          @for (m of stores(); track m.name) {
+            <li>
+              <div class="list__who"><strong>{{ m.name }}</strong><span>{{ m.where }}</span></div>
+              <div class="list__act">
+                @if (m.phone) { <a [href]="m.tel">{{ m.phone }}</a> }
+                <a class="red" [href]="m.map" target="_blank" rel="noopener">{{ h().map }}<span class="sr-only"> {{ m.name }}, {{ h().onMaps }}</span></a>
+              </div>
+            </li>
+          } @empty {
+            <li class="empty">{{ h().none }} „{{ query() }}“.</li>
+          }
+        </ul>
+        @if (short()) {
+          <button type="button" class="btn btn--ghost more" (click)="expanded.set(true)">{{ h().showAll }} ({{ stores().length }})</button>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- History -->
+<section class="wrap sec" aria-labelledby="story-h">
+  <div class="sec__head">
+    <h2 id="story-h" class="sec__title">{{ h().storyTitle }}</h2>
+    <a class="sec__more" [routerLink]="i18n.path('story')"><span class="d">{{ h().storyAll }}</span><span class="m">{{ h().storyShort }}</span></a>
+  </div>
+  <div class="history">
+    <div class="years" role="tablist" [attr.aria-label]="h().historyLabel" (keydown)="onTabKey($event)">
+      @for (e of h().eras; track e.year; let i = $index) {
+        <button type="button" role="tab" class="year" [id]="'era-tab-' + i" [class.is-on]="era() === i"
+          [attr.aria-selected]="era() === i" [attr.tabindex]="era() === i ? 0 : -1" aria-controls="era-panel" (click)="era.set(i)">{{ e.year }}</button>
+      }
+    </div>
+    <div class="era" role="tabpanel" id="era-panel" [attr.aria-labelledby]="'era-tab-' + era()">
+      <h3>{{ h().eras[era()].title }}</h3>
+      <p>{{ h().eras[era()].text }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- Jobs -->
+<section class="jobs" aria-labelledby="jobs-h">
+  <div class="wrap jobs__in">
+    <div>
+      <h2 id="jobs-h">{{ h().jobsTitle }}</h2>
+      <p>{{ h().jobsText }}</p>
+    </div>
+    <a class="btn btn--white jobs__cta" [routerLink]="i18n.path('jobs')">{{ h().jobsCta }}</a>
+  </div>
+</section>

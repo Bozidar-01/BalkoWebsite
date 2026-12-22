@@ -1,0 +1,51 @@
+# balkomarketi.com on static hosting (Apache / LiteSpeed, e.g. Hostinger Premium).
+# Upload the CONTENTS of dist/balko-website/browser/ to public_html/. The server/ folder is not needed here.
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+# Serve /marketi directly, without redirecting to /marketi/
+DirectorySlash Off
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # HTTPS only
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Job form endpoint
+  RewriteRule ^api/apply/?$ api/apply.php [L]
+
+  # Pre-built pages: /marketi and /sq/marketi/ -> marketi/index.html
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.+?)/?$ $1/index.html [L]
+</IfModule>
+
+# Unknown addresses: the app (which shows the home page) with a 404 status for search engines.
+ErrorDocument 404 /index.csr.html
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+  # Pages: always check for a newer version
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Files with a content hash in the name never change: cache for a year
+  <FilesMatch "-[A-Z0-9]{8}\.(js|css|woff2?)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(webp|jpe?g|png|svg)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript application/json image/svg+xml application/xml
+</IfModule>

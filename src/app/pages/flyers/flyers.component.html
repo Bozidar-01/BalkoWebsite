@@ -1,0 +1,78 @@
+<section class="wrap intro">
+  <h1 class="h1">{{ t().title }}</h1>
+  <p class="lead">{{ t().intro }}</p>
+</section>
+
+<section class="band">
+  <div class="wrap body">
+    <div class="tiles" role="tablist" [attr.aria-label]="t().list">
+      @for (f of tiles(); track f.key) {
+        <button type="button" role="tab" [class]="'tile ' + f.cls" [class.is-on]="active() === f.key" [attr.aria-selected]="active() === f.key"
+          aria-controls="viewer" (click)="pick(f.key)">
+          <span class="tile__name">{{ f.a }}<br><em>{{ f.b }}</em></span>
+          <span class="tile__foot"><span>{{ f.note }}</span><span>{{ f.count }}</span></span>
+          <span class="tile__m">{{ f.a }} {{ f.b }}</span>
+        </button>
+      }
+    </div>
+
+    <div class="viewer" id="viewer" role="tabpanel">
+      <div class="viewer__head">
+        <div>
+          <h2>{{ current().title }}</h2>
+          <div class="viewer__sub">{{ current().note }}@if (current().date) { · {{ t().updated }} {{ current().date }} }</div>
+        </div>
+        @if (current().pages.length) {
+          <div class="viewer__nav">
+            <span class="pg" aria-live="polite">{{ t().page }} {{ page() + 1 }} {{ t().of }} {{ current().pages.length }}</span>
+            <button type="button" class="arrow" (click)="go(page() - 1)" [disabled]="page() === 0" [attr.aria-label]="t().prev"><app-icon name="arrow-left" /></button>
+            <button type="button" class="arrow" (click)="go(page() + 1)" [disabled]="page() === current().pages.length - 1" [attr.aria-label]="t().next"><app-icon name="arrow-right" /></button>
+          </div>
+        }
+      </div>
+
+      @if (data.flyers(); as f) {
+        @if (current().pages.length) {
+          <div class="stage">
+            <div class="track" #track tabindex="0" (scroll)="onScroll(track)" (keydown)="onKey($event)" [attr.aria-label]="current().title + ' — ' + t().swipe">
+              @for (src of current().pages; track src; let i = $index) {
+                <figure class="slide">
+                  <a [href]="src" target="_blank" rel="noopener" [attr.aria-label]="t().open + ': ' + t().page + ' ' + (i + 1)">
+                    <img [src]="src" [alt]="current().title + ', ' + t().page + ' ' + (i + 1)" [attr.loading]="i < 2 ? 'eager' : 'lazy'" decoding="async">
+                  </a>
+                </figure>
+              }
+            </div>
+            <button type="button" class="arrow arrow--m arrow--l" (click)="go(page() - 1)" [disabled]="page() === 0" [attr.aria-label]="t().prev"><app-icon name="arrow-left" /></button>
+            <button type="button" class="arrow arrow--m arrow--r" (click)="go(page() + 1)" [disabled]="page() === current().pages.length - 1" [attr.aria-label]="t().next"><app-icon name="arrow-right" /></button>
+          </div>
+          @if (current().pages.length > 1) {
+            <div class="thumbs" role="tablist" [attr.aria-label]="t().pagesList">
+              @for (src of current().pages; track src; let i = $index) {
+                <button type="button" role="tab" class="thumb" [class.is-on]="page() === i" [attr.aria-selected]="page() === i" (click)="go(i)" [attr.aria-label]="t().page + ' ' + (i + 1)">
+                  <img [src]="src" alt="" loading="lazy" decoding="async">
+                </button>
+              }
+            </div>
+            <div class="dots" aria-hidden="true">
+              @for (src of current().pages; track src; let i = $index) { <span [class.is-on]="page() === i"></span> }
+            </div>
+          }
+          <a class="open" [href]="current().pages[page()]" target="_blank" rel="noopener">{{ t().open }} ›</a>
+          <p class="disclaimer">{{ t().disclaimer }}</p>
+        } @else {
+          <div [class]="'empty ' + current().cls">
+            <span class="empty__name">{{ t().soon }}</span>
+            <p>{{ t().soonText }}</p>
+          </div>
+        }
+      } @else if (data.failed()) {
+        <div class="state"><p>{{ t().error }}</p><button type="button" class="btn btn--ghost" (click)="retry()">{{ t().retry }}</button></div>
+      } @else {
+        <div class="state" aria-live="polite"><span class="spinner" aria-hidden="true"></span><p>{{ t().loading }}</p></div>
+      }
+    </div>
+  </div>
+</section>
+
+<div class="wrap follow-wrap"><app-follow-strip /></div>

@@ -1,0 +1,116 @@
+<section class="wrap intro">
+  <h1 class="h1">{{ t()['title'] }}</h1>
+  <p class="lead">{{ t()['intro'] }}</p>
+</section>
+
+<section class="band">
+  <div class="wrap body" [class.form-open]="formOpen()">
+    <div class="left">
+      <div class="card list">
+        <h2 class="h2">{{ t()['open'] }}</h2>
+        <ul>
+          @for (j of jobs(); track j.id) {
+            <li>
+              <div class="job"><strong>{{ j.title }}</strong><span>{{ j.town }} · {{ t()['full'] }}</span></div>
+              <button type="button" class="btn" [class.is-on]="f().pos === j.id" (click)="apply(j.id, j.townKey)">
+                {{ f().pos === j.id ? t()['chosen'] : t()['apply'] }}
+              </button>
+            </li>
+          } @empty {
+            <li class="none">{{ t()['noJobs'] }}</li>
+          }
+        </ul>
+        <p class="gen">{{ t()['generalText'] }}</p>
+        <button type="button" class="btn btn--ghost gen__btn" (click)="general()">{{ t()['general'] }}</button>
+      </div>
+
+      <div class="offer">
+        <h2 class="h2">{{ t()['offer'] }}</h2>
+        <div class="benefits">
+          @for (b of t().benefits; track b.t) { <div><h3>{{ b.t }}</h3><p>{{ b.p }}</p></div> }
+        </div>
+      </div>
+    </div>
+
+    <div class="card form" id="forma" #formBox>
+      @if (status() === 'sent') {
+        <div class="done" role="status">
+          <span class="done__ic"><app-icon name="check" [size]="30" /></span>
+          <h2>{{ t()['thanks'] }}, {{ f().name.split(' ')[0] }}!</h2>
+          <p>{{ t()['sentA'] }} <strong>{{ sentTo().pos }}</strong> {{ t()['sentB'] }} {{ sentTo().phone }}.</p>
+          @if (preview) { <p class="pv">{{ t()['previewNote'] }}</p> }
+          <button type="button" class="btn btn--ghost" (click)="reset()">{{ t()['again'] }}</button>
+        </div>
+      } @else {
+        <button type="button" class="back" (click)="backToList()">{{ t()['back'] }}</button>
+        <h2 class="h2">{{ t()['form'] }}</h2>
+        @if (posLabel()) { <div class="chosen">{{ posLabel() }}</div> }
+        <p class="req">{{ t()['req'] }}</p>
+        <form (submit)="$event.preventDefault(); submit()" novalidate>
+          <div class="fld">
+            <label for="a-name">{{ t()['name'] }} *</label>
+            <input id="a-name" autocomplete="name" [value]="f().name" (input)="set('name', $any($event.target).value)" [attr.aria-invalid]="!!err('name')" [attr.aria-describedby]="err('name') ? 'e-name' : null" maxlength="120">
+            @if (err('name')) { <span class="e" id="e-name">{{ err('name') }}</span> }
+          </div>
+          <div class="two">
+            <div class="fld">
+              <label for="a-phone">{{ t()['phone'] }} *</label>
+              <input id="a-phone" type="tel" autocomplete="tel" placeholder="07X XXX XXX" [value]="f().phone" (input)="set('phone', $any($event.target).value)" [attr.aria-invalid]="!!err('phone')" [attr.aria-describedby]="err('phone') ? 'e-phone' : null" maxlength="40">
+              @if (err('phone')) { <span class="e" id="e-phone">{{ err('phone') }}</span> }
+            </div>
+            <div class="fld">
+              <label for="a-email">{{ t()['email'] }}</label>
+              <input id="a-email" type="email" autocomplete="email" [value]="f().email" (input)="set('email', $any($event.target).value)" [attr.aria-invalid]="!!err('email')" [attr.aria-describedby]="err('email') ? 'e-email' : null" maxlength="160">
+              @if (err('email')) { <span class="e" id="e-email">{{ err('email') }}</span> }
+            </div>
+          </div>
+          <div class="two">
+            <div class="fld">
+              <label for="a-pos">{{ t()['position'] }} *</label>
+              <select id="a-pos" [value]="f().pos" (change)="set('pos', $any($event.target).value)" [attr.aria-invalid]="!!err('pos')" [attr.aria-describedby]="err('pos') ? 'e-pos' : null">
+                <option value="" [selected]="!f().pos">{{ t()['choose'] }}</option>
+                @for (j of jobs(); track j.id) { <option [value]="j.id" [selected]="f().pos === j.id">{{ j.title }} · {{ j.town }}</option> }
+                <option value="opsta" [selected]="f().pos === 'opsta'">{{ t()['general'] }}</option>
+              </select>
+              @if (err('pos')) { <span class="e" id="e-pos">{{ err('pos') }}</span> }
+            </div>
+            <div class="fld">
+              <label for="a-town">{{ t()['town'] }} *</label>
+              <select id="a-town" [value]="f().town" (change)="set('town', $any($event.target).value)" [attr.aria-invalid]="!!err('town')" [attr.aria-describedby]="err('town') ? 'e-town' : null">
+                <option value="" [selected]="!f().town">{{ t()['choose'] }}</option>
+                @for (c of towns(); track c.key) { <option [value]="c.key" [selected]="f().town === c.key">{{ c.name }}</option> }
+              </select>
+              @if (err('town')) { <span class="e" id="e-town">{{ err('town') }}</span> }
+            </div>
+          </div>
+          <div class="fld">
+            <span class="lbl" id="cv-l">{{ t()['cv'] }}</span>
+            <div class="file" [class.bad]="!!err('cv')">
+              <label for="a-cv" class="file__btn">{{ t()['cvBtn'] }}</label>
+              <span class="file__name">{{ cv()?.name || t()['cvNone'] }}</span>
+              @if (cv()) { <button type="button" class="file__x" (click)="clearCv(cvIn)">{{ t()['cvRemove'] }}</button> }
+              <input #cvIn id="a-cv" type="file" class="sr-only" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                aria-labelledby="cv-l" (change)="pickCv(cvIn)" [attr.aria-invalid]="!!err('cv')" [attr.aria-describedby]="err('cv') ? 'e-cv' : null">
+            </div>
+            @if (err('cv')) { <span class="e" id="e-cv">{{ err('cv') }}</span> }
+          </div>
+          <div class="fld">
+            <label for="a-msg">{{ t()['message'] }}</label>
+            <textarea id="a-msg" rows="3" [value]="f().msg" (input)="set('msg', $any($event.target).value)" [placeholder]="t()['messagePh']" maxlength="2000"></textarea>
+          </div>
+          <!-- Honeypot for bots; hidden from people and screen readers. -->
+          <div class="hp" aria-hidden="true"><label for="a-web">Website</label><input id="a-web" tabindex="-1" autocomplete="off" [value]="f().website" (input)="set('website', $any($event.target).value)"></div>
+          <div class="fld">
+            <label class="consent">
+              <input type="checkbox" [checked]="f().consent" (change)="set('consent', $any($event.target).checked)" [attr.aria-invalid]="!!err('consent')" [attr.aria-describedby]="err('consent') ? 'e-consent' : null">
+              <span>{{ t()['consentA'] }}<a [routerLink]="i18n.path('privacy')" target="_blank">{{ t()['consentLink'] }}</a>{{ t()['consentB'] }} *</span>
+            </label>
+            @if (err('consent')) { <span class="e" id="e-consent">{{ err('consent') }}</span> }
+          </div>
+          @if (error()) { <p class="alert" role="alert">{{ error() }}</p> }
+          <button type="submit" class="btn send" [disabled]="status() === 'sending'">{{ status() === 'sending' ? t()['sending'] : t()['send'] }}</button>
+        </form>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,27 @@
+/** Contact page text (MK/SQ/EN). */
+export const CONTACT_T = {
+  mk: { title: 'Контакт', intro: 'Централна канцеларија на БАЛКО Маркети во Струга.', address: 'Адреса', addr: 'Наум Наумовски Борче бр.3, 6330 Струга',
+    phone: 'Телефон', email: 'Е-пошта', hoursL: 'Работно време на канцеларијата', hours: 'Понеделник – сабота, 08:00 – 15:00', call: 'Јави се', dir: 'Насоки',
+    mapAlt: 'Локација на канцеларијата во Струга', mapCap: 'БАЛКО · Централна канцеларија', mapOpen: 'Отвори во Google Maps ›', lake: 'Охридско Езеро',
+    who: 'Кому да се обратите',
+    tiles: [{ t: 'Прашање за маркет', p: 'За асортиман, работно време или нарачка, најбрзо е директно со маркетот кај вас.', b: 'Најди маркет' },
+      { t: 'Работа кај нас', p: 'Отворени позиции и пријава со CV за сите наши маркети и магацинот.', b: 'Вработување' },
+      { t: 'Повеќе за BALKO брендот', p: 'Производите BALKO, дистрибуција и извоз.', b: 'balko.com.mk' }],
+    social: 'Најбрзо одговараме на социјалните мрежи — пишете ни порака.' },
+  sq: { title: 'Kontakt', intro: 'Zyra qendrore e BALKO Marketi në Strugë.', address: 'Adresa', addr: 'Naum Naumovski Borçe nr.3, 6330 Strugë',
+    phone: 'Telefoni', email: 'E-mail', hoursL: 'Orari i zyrës', hours: 'E hënë – e shtunë, 08:00 – 15:00', call: 'Telefono', dir: 'Udhëzime',
+    mapAlt: 'Vendndodhja e zyrës në Strugë', mapCap: 'BALKO · Zyra qendrore', mapOpen: 'Hape në Google Maps ›', lake: 'Liqeni i Ohrit',
+    who: 'Kujt t’i drejtoheni',
+    tiles: [{ t: 'Pyetje për një market', p: 'Për asortimentin, orarin ose porosi, më shpejt është drejtpërdrejt me marketin tuaj.', b: 'Gjej marketin' },
+      { t: 'Puno me ne', p: 'Pozita të hapura dhe aplikim me CV për të gjitha marketet tona dhe depon.', b: 'Punësim' },
+      { t: 'Më shumë për markën BALKO', p: 'Produktet BALKO, shpërndarja dhe eksporti.', b: 'balko.com.mk' }],
+    social: 'Përgjigjemi më shpejt në rrjetet sociale — na shkruani një mesazh.' },
+  en: { title: 'Contact', intro: 'BALKO Marketi head office in Struga.', address: 'Address', addr: 'Naum Naumovski Borche 3, 6330 Struga',
+    phone: 'Phone', email: 'Email', hoursL: 'Office hours', hours: 'Monday – Saturday, 08:00 – 15:00', call: 'Call', dir: 'Directions',
+    mapAlt: 'Location of the office in Struga', mapCap: 'BALKO · Head office', mapOpen: 'Open in Google Maps ›', lake: 'Lake Ohrid',
+    who: 'Who to contact',
+    tiles: [{ t: 'A question about a store', p: 'For products, opening hours or an order, it’s quickest to contact your store directly.', b: 'Find a store' },
+      { t: 'Work with us', p: 'Open positions and applying with your CV, for all our markets and the warehouse.', b: 'Careers' },
+      { t: 'More about the BALKO brand', p: 'BALKO products, distribution and export.', b: 'balko.com.mk' }],
+    social: 'We reply fastest on social media — send us a message.' }
+};

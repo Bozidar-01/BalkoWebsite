@@ -1,0 +1,58 @@
+<a class="skip" href="#main">{{ t().skip }}</a>
+<header class="hdr">
+  <div class="wrap hdr__row">
+    <a class="hdr__logo" [routerLink]="home()" (click)="close()" aria-label="BALKO — почетна">
+      <img src="img/logo-mark.svg" alt="BALKO" width="132" height="44">
+    </a>
+
+    <nav class="hdr__nav" aria-label="Main">
+      @for (item of nav(); track item.label) {
+        @if (item.path) {
+          <a [routerLink]="item.path" routerLinkActive="is-active" ariaCurrentWhenActive="page">{{ item.label }}</a>
+        } @else {
+          <a [href]="item.href" target="_blank" rel="noopener">{{ item.label }}</a>
+        }
+      }
+    </nav>
+
+    <div class="hdr__tools">
+      <a class="hdr__social" [href]="instagram" target="_blank" rel="noopener" aria-label="Instagram"><app-icon name="instagram" /></a>
+      <a class="hdr__social" [href]="facebook" target="_blank" rel="noopener" aria-label="Facebook"><app-icon name="facebook" /></a>
+      <div class="langs" role="group" [attr.aria-label]="t().langLabel">
+        @for (l of langs(); track l.code) {
+          <a [routerLink]="l.path" [class.is-active]="l.active" [attr.aria-current]="l.active ? 'true' : null" [attr.hreflang]="l.code">{{ l.label }}</a>
+        }
+      </div>
+    </div>
+
+    <div class="hdr__mobile">
+      <button type="button" class="hdr__lang-m" (click)="toggle()"><span class="sr-only">{{ t().langLabel }}: </span>{{ current() }}</button>
+      <button type="button" class="hdr__burger" (click)="toggle()" [attr.aria-expanded]="open()" aria-controls="mmenu" [attr.aria-label]="open() ? t().close : t().menu">
+        <app-icon [name]="open() ? 'close' : 'menu'" [size]="28" />
+      </button>
+    </div>
+  </div>
+
+  @if (open()) {
+    <div class="mmenu" id="mmenu">
+      <nav aria-label="Mobile">
+        @for (item of nav(); track item.label) {
+          @if (item.path) {
+            <a [routerLink]="item.path" routerLinkActive="is-active" (click)="close()">{{ item.label }}</a>
+          } @else {
+            <a [href]="item.href" target="_blank" rel="noopener" (click)="close()">{{ item.label }}</a>
+          }
+        }
+      </nav>
+      <div class="mmenu__foot">
+        <div class="langs" role="group" [attr.aria-label]="t().langLabel">
+          @for (l of langs(); track l.code) {
+            <a [routerLink]="l.path" [class.is-active]="l.active" (click)="close()" [attr.hreflang]="l.code">{{ l.label }}</a>
+          }
+        </div>
+        <a class="hdr__social" [href]="instagram" target="_blank" rel="noopener" aria-label="Instagram"><app-icon name="instagram" [size]="26" /></a>
+        <a class="hdr__social" [href]="facebook" target="_blank" rel="noopener" aria-label="Facebook"><app-icon name="facebook" [size]="26" /></a>
+      </div>
+    </div>
+  }
+</header>
