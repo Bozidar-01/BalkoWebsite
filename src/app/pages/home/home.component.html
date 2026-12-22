@@ -52,7 +52,7 @@
               <div class="list__who"><strong>{{ m.name }}</strong><span>{{ m.where }}</span></div>
               <div class="list__act">
                 @if (m.phone) { <a [href]="m.tel">{{ m.phone }}</a> }
-                <a class="red" [href]="m.map" target="_blank" rel="noopener" [attr.aria-label]="m.name + ' ' + h().onMaps">{{ h().map }}</a>
+                <a class="red" [href]="m.map" target="_blank" rel="noopener">{{ h().map }}<span class="sr-only"> {{ m.name }}, {{ h().onMaps }}</span></a>
               </div>
             </li>
           } @empty {

@@ -26,7 +26,7 @@
     </div>
 
     <div class="hdr__mobile">
-      <button type="button" class="hdr__lang-m" (click)="toggle()" [attr.aria-label]="t().langLabel">{{ current() }}</button>
+      <button type="button" class="hdr__lang-m" (click)="toggle()"><span class="sr-only">{{ t().langLabel }}: </span>{{ current() }}</button>
       <button type="button" class="hdr__burger" (click)="toggle()" [attr.aria-expanded]="open()" aria-controls="mmenu" [attr.aria-label]="open() ? t().close : t().menu">
         <app-icon [name]="open() ? 'close' : 'menu'" [size]="28" />
       </button>

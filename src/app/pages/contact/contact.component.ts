@@ -4,35 +4,10 @@ import { LangService } from '../../i18n/lang.service';
 import { PARTNERS_URL } from '../../i18n/lang';
 import { IconComponent } from '../../shared/icon.component';
 import { FollowStripComponent } from '../../shared/follow-strip.component';
+import { CONTACT_T } from './contact.i18n';
 
 const OFFICE_MAP = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Наум Наумовски Борче 3, 6330 Струга');
 
-const T = {
-  mk: { title: 'Контакт', intro: 'Централна канцеларија на БАЛКО Маркети во Струга.', address: 'Адреса', addr: 'Наум Наумовски Борче бр.3, 6330 Струга',
-    phone: 'Телефон', email: 'Е-пошта', hoursL: 'Работно време на канцеларијата', hours: 'Понеделник – сабота, 08:00 – 15:00', call: 'Јави се', dir: 'Насоки',
-    mapAlt: 'Локација на канцеларијата во Струга', mapCap: 'БАЛКО · Централна канцеларија', mapOpen: 'Отвори во Google Maps ›', lake: 'Охридско Езеро',
-    who: 'Кому да се обратите',
-    tiles: [{ t: 'Прашање за маркет', p: 'За асортиман, работно време или нарачка, најбрзо е директно со маркетот кај вас.', b: 'Најди маркет' },
-      { t: 'Работа кај нас', p: 'Отворени позиции и пријава со CV за сите наши маркети и магацинот.', b: 'Вработување' },
-      { t: 'Партнери и добавувачи', p: 'Соработка, дистрибуција и производи BALKO се во надлежност на БАЛКО Компани.', b: 'balko.com.mk' }],
-    social: 'Најбрзо одговараме на социјалните мрежи — пишете ни порака.' },
-  sq: { title: 'Kontakt', intro: 'Zyra qendrore e BALKO Marketi në Strugë.', address: 'Adresa', addr: 'Naum Naumovski Borçe nr.3, 6330 Strugë',
-    phone: 'Telefoni', email: 'E-mail', hoursL: 'Orari i zyrës', hours: 'E hënë – e shtunë, 08:00 – 15:00', call: 'Telefono', dir: 'Udhëzime',
-    mapAlt: 'Vendndodhja e zyrës në Strugë', mapCap: 'BALKO · Zyra qendrore', mapOpen: 'Hape në Google Maps ›', lake: 'Liqeni i Ohrit',
-    who: 'Kujt t’i drejtoheni',
-    tiles: [{ t: 'Pyetje për një market', p: 'Për asortimentin, orarin ose porosi, më shpejt është drejtpërdrejt me marketin tuaj.', b: 'Gjej marketin' },
-      { t: 'Puno me ne', p: 'Pozita të hapura dhe aplikim me CV për të gjitha marketet tona dhe depon.', b: 'Punësim' },
-      { t: 'Partnerë dhe furnitorë', p: 'Bashkëpunimi, shpërndarja dhe produktet BALKO janë në përgjegjësi të BALKO Kompani.', b: 'balko.com.mk' }],
-    social: 'Përgjigjemi më shpejt në rrjetet sociale — na shkruani një mesazh.' },
-  en: { title: 'Contact', intro: 'BALKO Marketi head office in Struga.', address: 'Address', addr: 'Naum Naumovski Borche 3, 6330 Struga',
-    phone: 'Phone', email: 'Email', hoursL: 'Office hours', hours: 'Monday – Saturday, 08:00 – 15:00', call: 'Call', dir: 'Directions',
-    mapAlt: 'Location of the office in Struga', mapCap: 'BALKO · Head office', mapOpen: 'Open in Google Maps ›', lake: 'Lake Ohrid',
-    who: 'Who to contact',
-    tiles: [{ t: 'A question about a store', p: 'For products, opening hours or an order, it’s quickest to contact your store directly.', b: 'Find a store' },
-      { t: 'Work with us', p: 'Open positions and applying with your CV, for all our markets and the warehouse.', b: 'Careers' },
-      { t: 'Partners and suppliers', p: 'Partnerships, distribution and BALKO products are handled by BALKO Kompani.', b: 'balko.com.mk' }],
-    social: 'We reply fastest on social media — send us a message.' }
-};
 
 @Component({
   selector: 'app-contact',
@@ -55,7 +30,7 @@ const T = {
         </div>
       </div>
       <!-- Drawn map: nothing is loaded from Google until the visitor clicks. -->
-      <a class="map" [href]="map" target="_blank" rel="noopener" [attr.aria-label]="t().mapAlt + ' — ' + t().mapOpen">
+      <a class="map" [href]="map" target="_blank" rel="noopener">
         <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <path d="M0 300 C140 280 220 300 320 290 S520 270 600 280 L600 400 L0 400 Z" fill="#cfe0e8"/>
           <path d="M282 0 C286 90 300 190 312 292" stroke="#cfe0e8" stroke-width="22" fill="none"/>
@@ -119,7 +94,7 @@ const T = {
 })
 export class ContactComponent {
   i18n = inject(LangService);
-  t = computed(() => T[this.i18n.lang()]);
+  t = computed(() => CONTACT_T[this.i18n.lang()]);
   map = OFFICE_MAP;
   partners = PARTNERS_URL;
 }

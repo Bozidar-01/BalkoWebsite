@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { LangService } from '../i18n/lang.service';
 import { FACEBOOK_URL, INSTAGRAM_URL } from '../i18n/lang';
 import { IconComponent } from './icon.component';
+import { FOLLOW_T } from './follow.i18n';
 
-const T = { mk: { follow: 'Следете нѐ', fb: 'Балко Маркети' }, sq: { follow: 'Na ndiqni', fb: 'Balko Marketi' }, en: { follow: 'Follow us', fb: 'Balko Marketi' } };
 
 /** "Follow us" strip with the Instagram and Facebook account cards. */
 @Component({
@@ -13,13 +13,13 @@ const T = { mk: { follow: 'Следете нѐ', fb: 'Балко Маркети'
   template: `
     <section class="follow" aria-labelledby="follow-h">
       <h2 id="follow-h">{{ t().follow }}</h2>
-      <a class="acct" [href]="instagram" target="_blank" rel="noopener" aria-label="Instagram @balkomarketi">
+      <a class="acct" [href]="instagram" target="_blank" rel="noopener">
         <span class="acct__ic"><app-icon name="instagram" /></span>
-        <span class="acct__txt"><strong>Instagram</strong><span>&#64;balkomarketi</span></span>
+        <span class="acct__txt"><strong>Instagram</strong> <span>&#64;balkomarketi</span></span>
       </a>
-      <a class="acct" [href]="facebook" target="_blank" rel="noopener" [attr.aria-label]="'Facebook ' + t().fb">
+      <a class="acct" [href]="facebook" target="_blank" rel="noopener">
         <span class="acct__ic"><app-icon name="facebook" /></span>
-        <span class="acct__txt"><strong>Facebook</strong><span>{{ t().fb }}</span></span>
+        <span class="acct__txt"><strong>Facebook</strong> <span>{{ t().fb }}</span></span>
       </a>
     </section>`,
   styles: `
@@ -36,12 +36,12 @@ const T = { mk: { follow: 'Следете нѐ', fb: 'Балко Маркети'
       .follow { padding: 10px 10px 10px 16px; gap: 10px; }
       h2 { font-size: 15px; }
       .acct { padding: 0; border: 0; background: none; }
-      .acct__txt { display: none; }
+      .acct__txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     }`
 })
 export class FollowStripComponent {
   private i18n = inject(LangService);
-  t = computed(() => T[this.i18n.lang()]);
+  t = computed(() => FOLLOW_T[this.i18n.lang()]);
   instagram = INSTAGRAM_URL;
   facebook = FACEBOOK_URL;
 }
