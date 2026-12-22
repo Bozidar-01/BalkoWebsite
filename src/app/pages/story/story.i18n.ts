@@ -15,14 +15,14 @@ export const STORY_T: Record<Lang, {
     title: 'Нашата приказна',
     intro: [
       'БАЛКО Маркети е семејна мрежа од 16 маркети и супермаркети што ги снабдува локалните заедници со широк избор на прехранбени производи и производи за домаќинството.',
-      'Нѐ води нашето мото „Маркет за сите“: секој купувач добива исто внимание, почит и вредност — со фер цени и грижа за секое домаќинство.'
+      'Нѐ води нашето мото „Маркет за сите“: секој купувач добива исто внимание, почит и вредност — со фер цени и грижа за секој купувач.'
     ],
     motto: 'Маркет за сите',
     timeline: 'Од 1990 до денес',
     milestones: [
-      { id: '1990', year: '1990', title: 'Основање', text: 'Компанијата е основана во 1990 година од најстариот член на семејството Балкоски, првично како магацин за трговија на големо. Она што започна како мал потфат наскоро почна да расте, поттикнато од посветеноста и заложбата да донесеме разновидни и висококвалитетни производи до нашата заедница.' },
-      { id: '1996', year: '1996', title: 'Првиот БАЛКО маркет', text: 'Во 1996 година ја проширивме дејноста со отворањето на првиот БАЛКО маркет. Овој чекор го означи почетокот на нашето малопродажно патување и ни овозможи директно да ги услужуваме купувачите со широк избор квалитетни производи. Нашиот супермаркет стана омилено место во заедницата, познат по пријатната атмосфера и одличната услуга.' },
-      { id: '2006', year: '2006', title: 'Брендот BALKO', text: 'До 2006 година го развивме нашиот бренд BALKO. Овој клучен чекор ни овозможи да понудиме широк избор висококвалитетни производи под сопствен бренд. Со BALKO ја проширивме понудата и ја зајакнавме дистрибутивната мрежа, за нашите купувачи секогаш да добиваат најдобра вредност и квалитет. Воведувањето на брендот означи значаен чекор во растот на компанијата и во нашата посветеност кон извонредност.' },
+      { id: '1990', year: '1990', title: 'Основање', text: 'Компанијата е основана во 1990 година од најстариот член на семејството Балкоски, првично како магацин за трговија на големо. Она што започна како мал чекор наскоро почна да расте, поттикнато од посветеноста и желбата да донесеме разновидни и висококвалитетни производи до нашата заедница.' },
+      { id: '1996', year: '1996', title: 'Првиот БАЛКО маркет', text: 'Во 1996 година ја проширивме дејноста со отворањето на првиот БАЛКО маркет. Овој чекор го означи почетокот на малопродажбата и ни овозможи директно да ги услужуваме купувачите со широк избор квалитетни производи. Нашиот супермаркет стана омилено место, познат по пријатната атмосфера и одличната услуга.' },
+      { id: '2006', year: '2006', title: 'Брендот BALKO', text: 'Во 2006 година го развивме нашиот бренд BALKO. Овој клучен чекор ни овозможи да понудиме широк избор висококвалитетни производи под сопствен бренд. Со BALKO ја проширивме понудата и ја зајакнавме дистрибутивната мрежа, за нашите купувачи секогаш да добиваат најдобра цена и квалитет. Воведувањето на брендот означи значаен чекор во растот на компанијата.' },
       { id: 'today', year: 'Денес', title: '16 маркети, седум места', text: 'Струга, Охрид, Вевчани, Ложани, Враништа, Мороишта и Мислешево.' }
     ],
     todayCta: 'Најди маркет',
@@ -37,14 +37,14 @@ export const STORY_T: Record<Lang, {
     title: 'Historia jonë',
     intro: [
       'BALKO Marketi është një rrjet familjar me 16 markete dhe supermarkete që furnizon komunitetet lokale me një zgjedhje të gjerë ushqimesh dhe produktesh për shtëpinë.',
-      'Na udhëheq motoja jonë “Market për të gjithë”: çdo blerës merr të njëjtën vëmendje, respekt dhe vlerë — me çmime të drejta dhe kujdes për çdo shtëpi.'
+      'Na udhëheq motoja jonë “Market për të gjithë”: çdo blerës merr të njëjtën vëmendje, respekt dhe vlerë — me çmime të drejta dhe kujdes për çdo blerës.'
     ],
     motto: 'Market për të gjithë',
     timeline: 'Nga 1990 deri sot',
     milestones: [
-      { id: '1990', year: '1990', title: 'Themelimi', text: 'Kompania u themelua në vitin 1990 nga anëtari më i vjetër i familjes Balkoski, fillimisht si depo për tregti me shumicë. Ajo që nisi si një sipërmarrje e vogël shpejt filloi të rritej, e nxitur nga përkushtimi dhe angazhimi për t’i sjellë komunitetit tonë produkte të larmishme dhe me cilësi të lartë.' },
-      { id: '1996', year: '1996', title: 'Marketi i parë BALKO', text: 'Në vitin 1996 e zgjeruam veprimtarinë me hapjen e marketit të parë BALKO. Ky hap shënoi fillimin e rrugëtimit tonë në shitjen me pakicë dhe na mundësoi t’u shërbejmë drejtpërdrejt blerësve me një zgjedhje të gjerë produktesh cilësore. Supermarketi ynë u bë një vend i dashur për komunitetin, i njohur për atmosferën mikpritëse dhe shërbimin e shkëlqyer.' },
-      { id: '2006', year: '2006', title: 'Marka BALKO', text: 'Deri në vitin 2006 e zhvilluam markën tonë BALKO. Ky hap vendimtar na mundësoi të ofrojmë një gamë të gjerë produktesh me cilësi të lartë nën markën tonë. Me BALKO e zgjeruam ofertën dhe e forcuam rrjetin e shpërndarjes, që blerësit tanë të marrin gjithmonë vlerën dhe cilësinë më të mirë. Lansimi i markës shënoi një hap të rëndësishëm në rritjen e kompanisë dhe në përkushtimin tonë ndaj përsosmërisë.' },
+      { id: '1990', year: '1990', title: 'Themelimi', text: 'Kompania u themelua në vitin 1990 nga anëtari më i vjetër i familjes Balkoski, fillimisht si depo për tregti me shumicë. Ajo që nisi si një hap i vogël shpejt filloi të rritej, e nxitur nga përkushtimi dhe dëshira për t’i sjellë komunitetit tonë produkte të larmishme dhe me cilësi të lartë.' },
+      { id: '1996', year: '1996', title: 'Marketi i parë BALKO', text: 'Në vitin 1996 e zgjeruam veprimtarinë me hapjen e marketit të parë BALKO. Ky hap shënoi fillimin e shitjes me pakicë dhe na mundësoi t’u shërbejmë drejtpërdrejt blerësve me një zgjedhje të gjerë produktesh cilësore. Supermarketi ynë u bë një vend i dashur, i njohur për atmosferën mikpritëse dhe shërbimin e shkëlqyer.' },
+      { id: '2006', year: '2006', title: 'Marka BALKO', text: 'Në vitin 2006 e zhvilluam markën tonë BALKO. Ky hap vendimtar na mundësoi të ofrojmë një gamë të gjerë produktesh me cilësi të lartë nën markën tonë. Me BALKO e zgjeruam ofertën dhe e forcuam rrjetin e shpërndarjes, që blerësit tanë të marrin gjithmonë çmimin dhe cilësinë më të mirë. Lansimi i markës shënoi një hap të rëndësishëm në rritjen e kompanisë.' },
       { id: 'today', year: 'Sot', title: '16 markete, shtatë vende', text: 'Strugë, Ohër, Vevçan, Llozhan, Vranisht, Moroishtë dhe Misleshevë.' }
     ],
     todayCta: 'Gjej marketin',
@@ -59,14 +59,14 @@ export const STORY_T: Record<Lang, {
     title: 'Our story',
     intro: [
       'BALKO Marketi is a family network of 16 markets and supermarkets supplying local communities with a wide choice of groceries and household products.',
-      'We are guided by our motto, “A market for everyone”: every customer gets the same attention, respect and value — with fair prices and care for every household.'
+      'We are guided by our motto, “A market for everyone”: every customer gets the same attention, respect and value — with fair prices and care for every customer.'
     ],
     motto: 'A market for everyone',
     timeline: 'From 1990 to today',
     milestones: [
-      { id: '1990', year: '1990', title: 'Founded', text: 'The company was established in 1990 by the eldest member of the Balkoski family, initially operating as a wholesale warehouse. What started as a small venture soon began to grow, driven by dedication and a commitment to bring diverse, high-quality products to our community.' },
-      { id: '1996', year: '1996', title: 'The first BALKO market', text: 'In 1996, we expanded our operations by opening the first BALKO market. This milestone marked the beginning of our retail journey, allowing us to serve our customers directly with a wide range of quality products. Our supermarket became a beloved spot in the community, known for its welcoming atmosphere and exceptional service.' },
-      { id: '2006', year: '2006', title: 'The BALKO brand', text: 'By 2006, we had developed our own brand, BALKO. This pivotal step allowed us to introduce a diverse range of high-quality products under our own name. With BALKO, we expanded our product offering and strengthened our distribution network, ensuring that our customers receive the best value and quality. Introducing the brand marked a significant step in our company’s growth and in our commitment to excellence.' },
+      { id: '1990', year: '1990', title: 'Founded', text: 'The company was established in 1990 by the eldest member of the Balkoski family, initially operating as a wholesale warehouse. What started as a small step soon began to grow, driven by dedication and a desire to bring diverse, high-quality products to our community.' },
+      { id: '1996', year: '1996', title: 'The first BALKO market', text: 'In 1996, we expanded our operations by opening the first BALKO market. This step marked the beginning of our retail business and allowed us to serve customers directly with a wide range of quality products. Our supermarket became a favourite place, known for its welcoming atmosphere and excellent service.' },
+      { id: '2006', year: '2006', title: 'The BALKO brand', text: 'In 2006, we developed our own brand, BALKO. This pivotal step allowed us to introduce a diverse range of high-quality products under our own name. With BALKO, we expanded our product offering and strengthened our distribution network, ensuring that our customers always get the best price and quality. Introducing the brand marked a significant step in the company’s growth.' },
       { id: 'today', year: 'Today', title: '16 markets, seven places', text: 'Struga, Ohrid, Vevchani, Lozhani, Vranishta, Moroishta and Misleshevo.' }
     ],
     todayCta: 'Find a store',
