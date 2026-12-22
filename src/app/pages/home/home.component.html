@@ -24,19 +24,7 @@
 </section>
 
 <!-- Follow -->
-<section class="wrap follow-wrap" aria-labelledby="follow-h">
-  <div class="follow">
-    <h2 id="follow-h">{{ h().follow }}</h2>
-    <a class="acct" [href]="instagram" target="_blank" rel="noopener" aria-label="Instagram @balkomarketi">
-      <span class="acct__ic"><app-icon name="instagram" /></span>
-      <span class="acct__txt"><strong>Instagram</strong><span>&#64;balkomarketi</span></span>
-    </a>
-    <a class="acct" [href]="facebook" target="_blank" rel="noopener" [attr.aria-label]="'Facebook ' + h().fbName">
-      <span class="acct__ic"><app-icon name="facebook" /></span>
-      <span class="acct__txt"><strong>Facebook</strong><span>{{ h().fbName }}</span></span>
-    </a>
-  </div>
-</section>
+<div class="wrap follow-wrap"><app-follow-strip /></div>
 
 <!-- Store finder -->
 <section class="band finder-band" id="prodavnici" aria-labelledby="stores-h">

@@ -5,11 +5,12 @@ import { FACEBOOK_URL, INSTAGRAM_URL, PRODUCT_LIST_URL } from '../../i18n/lang';
 import { IconComponent } from '../../shared/icon.component';
 import { STORES, storeAddress, storeMapUrl, storeName, storeTel, townName } from '../../data/stores';
 import { HeroSliderComponent, Slide } from './hero-slider.component';
+import { FollowStripComponent } from '../../shared/follow-strip.component';
 import { HOME } from './home.i18n';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, IconComponent, HeroSliderComponent],
+  imports: [RouterLink, IconComponent, HeroSliderComponent, FollowStripComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
