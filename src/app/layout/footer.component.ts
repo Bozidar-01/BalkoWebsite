@@ -18,7 +18,7 @@ import { FACEBOOK_URL, INSTAGRAM_URL, PARTNERS_URL, PRODUCT_LIST_URL } from '../
           <h2>{{ t().footer.contact }}</h2>
           <a href="tel:+38946784295">+389 46 784 295</a>
           <a href="tel:+38946784185">+389 46 784 185</a>
-          <a href="mailto:info&#64;balko.com.mk">info&#64;balko.com.mk</a>
+          <a href="mailto:info&#64;balkomarketi.com">info&#64;balkomarketi.com</a>
           <span>{{ t().footer.hours }}</span>
         </div>
         <div>

@@ -7,7 +7,7 @@ const LOADERS: Record<PageKey, () => Promise<any>> = {
   stores: () => import('./pages/stores/stores.component').then((m) => m.StoresComponent),
   flyers: () => import('./pages/flyers/flyers.component').then((m) => m.FlyersComponent),
   story: () => import('./pages/story/story.component').then((m) => m.StoryComponent),
-  jobs: () => import('./pages/placeholder.component').then((m) => m.PlaceholderComponent),
+  jobs: () => import('./pages/jobs/jobs.component').then((m) => m.JobsComponent),
   contact: () => import('./pages/contact/contact.component').then((m) => m.ContactComponent),
   privacy: () => import('./pages/privacy/privacy.component').then((m) => m.PrivacyComponent)
 };

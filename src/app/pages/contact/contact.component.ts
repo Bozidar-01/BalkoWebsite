@@ -47,7 +47,7 @@ const T = {
       <div>
         <div class="row"><span class="ic"><app-icon name="pin" /></span><div><span class="k">{{ t().address }}</span><span class="v">{{ t().addr }}</span></div></div>
         <div class="row"><span class="ic"><app-icon name="phone" /></span><div><span class="k">{{ t().phone }}</span><span class="v"><a href="tel:+38946784295">+389 46 784 295</a> · <a href="tel:+38946784185">+389 46 784 185</a></span></div></div>
-        <div class="row"><span class="ic"><app-icon name="mail" /></span><div><span class="k">{{ t().email }}</span><span class="v"><a href="mailto:info&#64;balko.com.mk">info&#64;balko.com.mk</a></span></div></div>
+        <div class="row"><span class="ic"><app-icon name="mail" /></span><div><span class="k">{{ t().email }}</span><span class="v"><a href="mailto:info&#64;balkomarketi.com">info&#64;balkomarketi.com</a></span></div></div>
         <div class="row"><span class="ic"><app-icon name="clock" /></span><div><span class="k">{{ t().hoursL }}</span><span class="v">{{ t().hours }}</span></div></div>
         <div class="acts">
           <a class="btn" href="tel:+38946784295">{{ t().call }}</a>
