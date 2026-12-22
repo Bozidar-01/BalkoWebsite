@@ -6,10 +6,10 @@ const LOADERS: Record<PageKey, () => Promise<any>> = {
   home: () => import('./pages/home/home.component').then((m) => m.HomeComponent),
   stores: () => import('./pages/stores/stores.component').then((m) => m.StoresComponent),
   flyers: () => import('./pages/flyers/flyers.component').then((m) => m.FlyersComponent),
-  story: () => import('./pages/placeholder.component').then((m) => m.PlaceholderComponent),
+  story: () => import('./pages/story/story.component').then((m) => m.StoryComponent),
   jobs: () => import('./pages/placeholder.component').then((m) => m.PlaceholderComponent),
-  contact: () => import('./pages/placeholder.component').then((m) => m.PlaceholderComponent),
-  privacy: () => import('./pages/placeholder.component').then((m) => m.PlaceholderComponent)
+  contact: () => import('./pages/contact/contact.component').then((m) => m.ContactComponent),
+  privacy: () => import('./pages/privacy/privacy.component').then((m) => m.PrivacyComponent)
 };
 
 function pagesFor(lang: Lang): Routes {
