@@ -59,6 +59,7 @@
             </div>
           }
           <a class="open" [href]="current().pages[page()]" target="_blank" rel="noopener">{{ t().open }} ›</a>
+          <p class="disclaimer">{{ t().disclaimer }}</p>
         } @else {
           <div [class]="'empty ' + current().cls">
             <span class="empty__name">{{ t().soon }}</span>
