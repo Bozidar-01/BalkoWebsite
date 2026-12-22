@@ -45,7 +45,6 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
     .txt { font-size: 16px; line-height: 1.75; color: var(--ink-2); }
     .txt ::ng-deep ul { margin: 8px 0; padding-left: 20px; }
     .txt ::ng-deep li { margin-bottom: 4px; }
-    :host ::ng-deep mark { background: #fdecec; color: #b3141c; font-weight: 700; padding: 0 4px; border-radius: 3px; }
     @media (max-width: 900px) {
       .head { padding-top: 18px; padding-bottom: 4px; }
       .upd { font-size: 13px; }
@@ -60,18 +59,8 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 export class PrivacyComponent {
   private i18n = inject(LangService);
   t = computed(() => PRIVACY_T[this.i18n.lang()]);
-  private fill = (key: keyof typeof LEGAL, ph: string) => (LEGAL[key] ? esc(LEGAL[key]) : `<mark>${ph}</mark>`);
-  updated = computed(() => this.fill('updated', this.t().ph['updated']));
-  secs = computed(() => {
-    const t = this.t();
-    const map: Record<string, string> = {
-      '{company}': this.fill('companyName', t.ph['company']),
-      '{dpo}': this.fill('dpo', t.ph['dpo']),
-      '{where}': this.fill('dataLocation', t.ph['where']),
-      '{retention}': this.fill('applicationRetention', t.ph['retention'])
-    };
-    return t.secs.map((s) => ({ ...s, html: s.p.replace(/\{(company|dpo|where|retention)\}/g, (m) => map[m]) }));
-  });
+  updated = computed(() => esc(LEGAL.updated));
+  secs = computed(() => this.t().secs.map((s) => ({ ...s, html: s.p })));
   /** Scrolls to a section without changing the page address (keeps the router happy). */
   jump(e: Event, id: string) {
     e.preventDefault();

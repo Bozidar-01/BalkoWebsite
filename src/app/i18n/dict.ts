@@ -20,7 +20,7 @@ export const DICT: Record<Lang, Dict> = {
     footer: {
       tagline: 'Маркет за сите · Market për të gjithë', address: 'Наум Наумовски Борче бр.3, 6330 Струга',
       contact: 'Контакт', hours: 'Пон–Саб, 08:00–15:00', pages: 'Страници', follow: 'Следете нѐ',
-      partners: 'Партнери и добавувачи', privacy: 'Приватност', rights: 'Балко Маркети'
+      partners: 'Повеќе за BALKO брендот', privacy: 'Приватност', rights: 'Балко Маркети'
     },
     meta: {
       home: { title: 'Балко Маркети — Маркет за сите', description: 'Семејна мрежа од 16 маркети во Струга, Охрид, Вевчани и околината. Неделни акции, локации и вработување.' },
@@ -39,7 +39,7 @@ export const DICT: Record<Lang, Dict> = {
     footer: {
       tagline: 'Market për të gjithë · Маркет за сите', address: 'Naum Naumovski Borçe nr.3, 6330 Strugë',
       contact: 'Kontakt', hours: 'Hën–Sht, 08:00–15:00', pages: 'Faqet', follow: 'Na ndiqni',
-      partners: 'Partnerë dhe furnitorë', privacy: 'Privatësia', rights: 'Balko Marketi'
+      partners: 'Më shumë për markën BALKO', privacy: 'Privatësia', rights: 'Balko Marketi'
     },
     meta: {
       home: { title: 'Balko Marketi — Market për të gjithë', description: 'Rrjet familjar me 16 markete në Strugë, Ohër, Vevçan dhe rrethinë. Oferta javore, lokacione dhe punësim.' },
@@ -58,7 +58,7 @@ export const DICT: Record<Lang, Dict> = {
     footer: {
       tagline: 'A market for everyone', address: 'Naum Naumovski Borche 3, 6330 Struga',
       contact: 'Contact', hours: 'Mon–Sat, 08:00–15:00', pages: 'Pages', follow: 'Follow us',
-      partners: 'Partners and suppliers', privacy: 'Privacy', rights: 'Balko Marketi'
+      partners: 'More about the BALKO brand', privacy: 'Privacy', rights: 'Balko Marketi'
     },
     meta: {
       home: { title: 'Balko Marketi — A market for everyone', description: 'A family network of 16 markets in Struga, Ohrid, Vevchani and the surrounding area. Weekly offers, locations and careers.' },
