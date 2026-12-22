@@ -25,7 +25,14 @@ The upload includes:
 ## Automatic deployment
 
 `.github/workflows/deploy.yml` builds the site and uploads it to `public_html/` over SSH on every push to `master`
-(so every merged pull request). Changes to `.md` files alone do not deploy. It can also be started by hand from the
+(so every merged pull request). Nothing is uploaded unless the tests pass; pull requests are tested too, without
+deploying. To run the same tests yourself (needs Chrome and PHP):
+
+```bash
+npm run test:ci && npm run build && npm run test:dist
+```
+
+Changes to `.md` files alone do not deploy. It can also be started by hand from the
 repository's **Actions** tab.
 
 Files are added and overwritten, never deleted. To remove a page or file from the live site, delete it in hPanel's

@@ -4,25 +4,17 @@ on:
   push:
     branches: [master]
     paths-ignore: ['**.md']
+  pull_request:
+    branches: [master]
   workflow_dispatch:
 
 permissions:
   contents: read
 
-# One deploy at a time; never cut an upload off halfway.
-concurrency:
-  group: deploy-production
-  cancel-in-progress: false
-
 jobs:
-  deploy:
-    # A manual run from another branch must not reach the live site.
-    if: github.ref == 'refs/heads/master'
+  test:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    environment:
-      name: production
-      url: https://balkomarketi.com
     steps:
       - uses: actions/checkout@v7
 
@@ -33,13 +25,40 @@ jobs:
 
       - run: npm ci
 
+      - name: Unit and form tests
+        run: npm run test:ci
+
       - run: npm run build
 
-      - name: Check build output
-        run: |
-          for f in index.html .htaccess api/apply.php sq/index.html en/index.html; do
-            test -f "dist/balko-website/browser/$f" || { echo "::error::Missing $f in build output"; exit 1; }
-          done
+      - name: Check built pages and job form endpoint
+        run: npm run test:dist
+
+      # The deploy job uploads exactly what was tested.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: dist/balko-website/browser
+          include-hidden-files: true
+          if-no-files-found: error
+
+  deploy:
+    needs: test
+    # Only master reaches the live site; pull requests are tested only.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # One deploy at a time; never cut an upload off halfway.
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    environment:
+      name: production
+      url: https://balkomarketi.com
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: dist/balko-website/browser
 
       - name: Set up SSH
         env:
@@ -61,7 +80,7 @@ jobs:
         run: |
           test -n "$SSH_HOST" && test -n "$SSH_PORT" && test -n "$SSH_USER" && test -n "$DEPLOY_PATH" \
             || { echo "::error::Deploy secrets are not set, see DEPLOY.md"; exit 1; }
-          SSH="ssh -i $HOME/.ssh/deploy_key -p $SSH_PORT -o IdentitiesOnly=yes -o BatchMode=yes"
+          SSH="ssh -i $HOME/.ssh/deploy_key -p $SSH_PORT -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o ConnectionAttempts=5"
           $SSH "$SSH_USER@$SSH_HOST" "test -d '$DEPLOY_PATH'" \
             || { echo "::error::Could not connect, or DEPLOY_PATH does not exist on the server"; exit 1; }
           rsync -az --delay-updates -e "$SSH" dist/balko-website/browser/ "$SSH_USER@$SSH_HOST:$DEPLOY_PATH/"

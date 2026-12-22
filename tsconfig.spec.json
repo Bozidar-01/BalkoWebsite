@@ -4,6 +4,7 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "outDir": "./out-tsc/spec",
+    "lib": ["ES2019", "DOM"],
     "types": [
       "jasmine"
     ]
